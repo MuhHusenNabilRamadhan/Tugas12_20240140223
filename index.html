@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendaftaran Mahasiswa</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h3>Form Pendaftaran</h3>
+            <div class="logo-section">
+                <span>Pendaftaran Mahasiswa</span>
+                <img src="https://img.freepik.com/free-vector/graduation-cap-icon-isolated_24911-396.jpg" alt="Logo">
+            </div>
+        </div>
+
+        <form id="formPendaftaran" onsubmit="return false;">
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama" id="nama">
+                </div>
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input type="text" placeholder="Masukkan NIM" id="nim">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Pilih Bidang Peminatan:</label>
+                <div class="radio-group-modern">
+                    <label class="radio-card">
+                        <input type="radio" name="peminatan" value="Programming">
+                        <span class="custom-check"></span> Programming
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="peminatan" value="Desain">
+                        <span class="custom-check"></span> Desain
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="peminatan" value="Jaringan">
+                        <span class="custom-check"></span> Jaringan
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="peminatan" value="Data Science">
+                        <span class="custom-check"></span> Data Science
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="alamat">Alamat Domisili</label>
+                <textarea id="alamat" rows="3" placeholder="Tulis alamat lengkap..."></textarea>
+            </div>
+
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="angkatan">Pilih Angkatan</label>
+                    <select id="angkatan">
+                        <option value="" disabled selected>Pilih Tahun</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Daftar</label>
+                    <input type="date" id="tanggal">
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="kirimData()">Kirim Data</button>
+        </form>
+
+        <div id="containerHasil" style="display:none;">
+            <div class="result-divider"></div>
+            <h4>Resume Pendaftaran</h4>
+            <div id="tabelWrapper"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
